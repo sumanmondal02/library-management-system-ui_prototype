@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+        .profile-box {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: left;
+            font-size: 14px;
+            animation: fadeIn 1s ease-in;
+        }
+        .logout-button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            background-color: #ff4b5c;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .logout-button:hover {
+            background-color: #e03157;
+            transform: scale(1.05);
+        }
+        .search-container {
+            width: 60%;
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            text-align: center;
+        }
+        .suggestions {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            width: 100%;
+            position: absolute;
+            z-index: 1000;
+        }
+        .suggestions div {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .suggestions div:hover {
+            background: #f1f1f1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #6a11cb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-box">
+            <p><strong>Name:</strong> <span id="studentName"></span></p>
+            <p><strong>Student ID:</strong> <span id="studentId"></span></p>
+            <p><strong>Contact:</strong> <span id="studentContact"></span></p>
+            <p><strong>Branch:</strong> <span id="studentBranch"></span></p>
+            <p><strong>Semester:</strong> <span id="studentSemester"></span></p>
+        </div>
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBook" placeholder="Search Book by Name, Author, or ID" onkeyup="searchBook()">
+        <div class="suggestions" id="suggestionsBox"></div>
+    </div>
+    
+    <h3>Borrowed Books</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Book Name</th>
+                <th>Book ID</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+        <tbody id="issuedBooksTable"></tbody>
+    </table>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let studentId = localStorage.getItem("loggedInStudentId");
+            let students = JSON.parse(localStorage.getItem("students")) || [];
+            let books = JSON.parse(localStorage.getItem("books")) || [];
+            
+            let student = students.find(s => s.id.trim() === studentId?.trim());
+            if (!student) {
+                alert("Student not found! Please log in again.");
+                window.location.href = "authentication.html";
+                return;
+            }
+            
+            document.getElementById("studentName").innerText = student.name;
+            document.getElementById("studentId").innerText = student.id;
+            document.getElementById("studentContact").innerText = student.contact;
+            document.getElementById("studentBranch").innerText = student.branch;
+            document.getElementById("studentSemester").innerText = student.semester;
+        });
+        
+        function searchBook() {
+            let input = document.getElementById("searchBook").value.toLowerCase();
+            let books = JSON.parse(localStorage.getItem("books")) || [];
+            let suggestionsBox = document.getElementById("suggestionsBox");
+            
+            suggestionsBox.innerHTML = "";
+            let matches = books.filter(book => book.name.toLowerCase().includes(input) || book.author.toLowerCase().includes(input) || book.id.includes(input));
+            
+            if (matches.length > 0) {
+                suggestionsBox.style.display = "block";
+                matches.forEach(book => {
+                    let availableStatus = book.availableStock > 0 ? "✅ Available" : "❌ Not Available";
+                    let suggestion = `<div onclick="selectBook('${book.name}')">${book.name} by ${book.author} (${book.id}) - ${availableStatus}</div>`;
+                    suggestionsBox.innerHTML += suggestion;
+                });
+            } else {
+                suggestionsBox.style.display = "none";
+            }
+        }
+        
+        function selectBook(name) {
+            document.getElementById("searchBook").value = name;
+            document.getElementById("suggestionsBox").style.display = "none";
+        }
+        
+        function logout() {
+            localStorage.removeItem("loggedInStudentId");
+            window.location.href = "authentication.html";
+        }
+    </script>
+</body>
+</html>

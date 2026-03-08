@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student Details</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ff416c, #3f2b96, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            width: 400px;
+        }
+        h2 {
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background-color: #ff416c;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        button:hover {
+            background-color: #e03157;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add Student Details</h2>
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="text" id="studentId" placeholder="Student ID">
+        <input type="text" id="studentContact" placeholder="Contact Number">
+        <input type="text" id="studentBranch" placeholder="Branch">
+        <input type="text" id="studentSemester" placeholder="Semester">
+        <button onclick="saveStudent()">Save Student</button>
+    </div>
+
+    <script>
+        function saveStudent() {
+            let student = {
+                name: document.getElementById("studentName").value,
+                id: document.getElementById("studentId").value,
+                contact: document.getElementById("studentContact").value,
+                branch: document.getElementById("studentBranch").value,
+                semester: document.getElementById("studentSemester").value
+            };
+            
+            if (student.name && student.id && student.contact && student.branch && student.semester) {
+                let students = JSON.parse(localStorage.getItem("students")) || [];
+                
+                if (students.length >= 100) {
+                    alert("Maximum student limit reached! Cannot add more students.");
+                    return;
+                }
+                
+                let existingStudent = students.find(s => s.id === student.id);
+                if (existingStudent) {
+                    alert("Student ID already exists! Use a unique ID.");
+                    return;
+                }
+                
+                students.push(student);
+                localStorage.setItem("students", JSON.stringify(students));
+                alert("Student details saved successfully!");
+                window.location.href = 'admindashboard.html';
+            } else {
+                alert("Please fill all fields.");
+            }
+        }
+    </script>
+</body>
+</html>

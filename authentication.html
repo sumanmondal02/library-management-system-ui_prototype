@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ee1c4d, #3f2b96, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            animation: fadeIn 1s ease-in;
+            flex-direction: column;
+        }
+        .logo {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+            animation: slideUp 0.8s ease-out;
+        }
+        h2 {
+            color: #333;
+            animation: fadeIn 1.2s ease-in;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+        select {
+            background: #f1f1f1;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        select:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+        input {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            transition: box-shadow 0.3s;
+        }
+        input:focus {
+            box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.3);
+        }
+        button {
+            background-color: #ff416c;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        button:hover {
+            background-color: #e03157;
+            transform: scale(1.08);
+        }
+        #error-message {
+            color: red;
+            display: none;
+            font-size: 14px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <img src="anurag_university.png" alt="Anurag University Logo" class="logo">
+    <div class="title">ANURAG UNIVERSITY LIBRARY</div>
+    <div class="login-container">
+        <h2>Library Login</h2>
+        <select id="userType" onchange="toggleFields()">
+            <option value="admin">Admin</option>
+            <option value="librarian">Librarian</option>
+            <option value="student">Student</option>
+        </select>
+        <input type="text" id="username" placeholder="Username/Student ID" style="display: none;">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="error-message">Incorrect Password. Please try again.</p>
+    </div>
+
+    <script>
+        function toggleFields() {
+            let userType = document.getElementById("userType").value;
+            let usernameField = document.getElementById("username");
+            
+            if (userType === "student") {
+                usernameField.style.display = "block";
+            } else {
+                usernameField.style.display = "none";
+            }
+        }
+
+        function login() {
+    let userType = document.getElementById("userType").value;
+    let username = document.getElementById("username").value.trim(); // Trim spaces
+    let password = document.getElementById("password").value;
+    let errorMessage = document.getElementById("error-message");
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    let student = students.find(s => s.id.trim() === username); // Ensure matching ID
+
+    if (userType === "student" && student && password === "au@123456") {
+        localStorage.setItem("loggedInStudentId", student.id.trim()); // Store correct ID
+        alert("Login successful as Student");
+        window.location.href = "studentdashboard.html";
+    } else if (userType === "admin" && password === "au@cvsr%") {
+        alert("Login successful as Admin");
+        window.location.href = "admindashboard.html";
+    } else if (userType === "librarian" && password === "au@cvsr#") {
+        alert("Login successful as Librarian");
+        window.location.href = "libraniandashboard.html";
+    } else {
+        errorMessage.style.display = "block";
+        document.getElementById("password").value = "";
+    }
+}
+    </script>
+</body>
+</html>

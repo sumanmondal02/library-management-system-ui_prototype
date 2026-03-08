@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Student List</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ff416c, #3f2b96, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .top-bar {
+            width: 80%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            width: 60%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .logout-button, .back-button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            background-color: #ffcccc;
+            color: #ff416c;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .logout-button:hover, .back-button:hover {
+            background-color: #e03157;
+            color: white;
+        }
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            width: 80%;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #ff416c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="back-button" onclick="goBack()">Back to Admin Dashboard</button>
+        <input type="text" class="search-box" id="searchInput" placeholder="Search by Name or Student ID" onkeyup="searchStudent()">
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </div>
+    <div class="table-container">
+        <h2>Student List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Student ID</th>
+                    <th>Contact</th>
+                    <th>Branch</th>
+                    <th>Semester</th>
+                    <th>Issued Books</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                <!-- Student records will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function loadStudents() {
+            let students = JSON.parse(localStorage.getItem("students")) || [];
+            let tableBody = document.getElementById("studentTableBody");
+            tableBody.innerHTML = "";
+            students.forEach(student => {
+                let issuedBooks = student.issuedBooks ? student.issuedBooks.join(", ") : "None";
+                let row = `<tr>
+                    <td>${student.name}</td>
+                    <td>${student.id}</td>
+                    <td>${student.contact}</td>
+                    <td>${student.branch}</td>
+                    <td>${student.semester}</td>
+                    <td>${issuedBooks}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        function searchStudent() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#studentTableBody tr");
+            rows.forEach(row => {
+                let name = row.cells[0].textContent.toLowerCase();
+                let id = row.cells[1].textContent.toLowerCase();
+                if (name.includes(input) || id.includes(input)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        function goBack() {
+            window.location.href = "admindashboard.html";
+        }
+
+        function logout() {
+            window.location.href = "authentication.html";
+        }
+
+        window.onload = loadStudents;
+    </script>
+</body>
+</html>

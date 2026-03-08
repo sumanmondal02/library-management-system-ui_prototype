@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book Details</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ff416c, #3f2b96, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+        .top-bar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #ffcccc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        .back-button {
+            border: none;
+            background: none;
+            font-size: 14px;
+            color: #ff416c;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .back-button:hover {
+            color: #e03157;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            width: 400px;
+        }
+        h2 {
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background-color: #ff416c;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        button:hover {
+            background-color: #e03157;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="back-button" onclick="goBack()">Back to Dashboard</button>
+    </div>
+    <div class="form-container">
+        <h2>Add Book Details</h2>
+        <input type="text" id="bookName" placeholder="Book Name">
+        <input type="text" id="bookAuthor" placeholder="Author">
+        <input type="text" id="bookId" placeholder="Book ID">
+        <input type="number" id="bookTotalStock" placeholder="Total Stock (Total books in library)">
+        <button onclick="saveBook()">Save Book</button>
+    </div>
+
+    <script>
+        function saveBook() {
+            let book = {
+                name: document.getElementById("bookName").value,
+                author: document.getElementById("bookAuthor").value,
+                id: document.getElementById("bookId").value,
+                totalStock: document.getElementById("bookTotalStock").value,
+            };
+            
+            if (book.name && book.author && book.id && book.totalStock) {
+                let books = JSON.parse(localStorage.getItem("books")) || [];
+                books.push(book);
+                localStorage.setItem("books", JSON.stringify(books));
+                alert("Book details saved successfully!");
+                window.location.href = 'libraniandashboard.html';
+            } else {
+                alert("Please fill all fields.");
+            }
+        }
+        
+        function goBack() {
+            window.location.href = 'libraniandashboard.html';
+        }
+    </script>
+</body>
+</html>

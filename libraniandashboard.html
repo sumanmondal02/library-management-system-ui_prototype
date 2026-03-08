@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Dashboard</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ff416c, #3f2b96, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+        .logout-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ffcccc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        .logout-button {
+            border: none;
+            background: none;
+            font-size: 14px;
+            color: #ff416c;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .logout-button:hover {
+            color: #e03157;
+        }
+        .dashboard-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+            width: 400px;
+        }
+        h2 {
+            color: #333;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background-color: #ff416c;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        button:hover {
+            background-color: #e03157;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </div>
+    <div class="dashboard-container">
+        <h2>Librarian Dashboard</h2>
+        <button onclick="location.href='add_book.html'">Add Book Details</button>
+        <button onclick="location.href='view_books.html'">View Books</button>
+        <button onclick="location.href='issue_book.html'">Issue Book to Student</button>
+        <button onclick="location.href='return_book.html'">Return Book</button>
+    </div>
+    <script>
+        function logout() {
+            window.location.href = 'authentication.html';
+        }
+    </script>
+</body>
+</html>
