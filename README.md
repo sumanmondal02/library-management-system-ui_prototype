@@ -125,7 +125,7 @@ Students must also enter their **Student ID**.
 
 ---
 
-## Book Records
+## View Books
 
 ![Add Book](assets/book.png)
 
@@ -134,12 +134,6 @@ Students must also enter their **Student ID**.
 ## Issue Book
 
 ![Issue Book](assets/issue_book.png)
-
----
-
-## View Books
-
-![View Books](assets/view_books.png)
 
 ---
 
